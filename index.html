@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RI Pesticide Exam Prep</title>
+<meta name="description" content="Practice questions, mock exams, study notes and calibration drills for the Rhode Island commercial pesticide applicator license and Category 2 Forest exams.">
+<meta property="og:title" content="RI Pesticide Exam Prep">
+<meta property="og:description" content="Practice questions, mock exams, study notes and calibration drills for the Rhode Island commercial pesticide applicator exams.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f3c218">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool for field crews: plain, direct, practical
+   IDEA a forester's yellow all-weather field book crossed with a pesticide label panel
+   PICTURE the live question card, styled as a label panel with a signal-word strip
+   COLOUR field-book yellow band, forest-green strips and correct marks, signal red for misses
+   TYPE Barlow Condensed (road-sign lettering) for heads and figures + Barlow for text
+   LAYOUT laptop: card left, readiness panel right; phone: title, card, readiness stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#15201a,#e7eee9);--muted:light-dark(#4f5d55,#a9b6ae);--line:light-dark(#d6ded8,#2b3b32);--panel:light-dark(#f3f6f3,#16221b);--yellow:light-dark(#f3c218,#dcab0e);--onyellow:#16201a;--green:light-dark(#1d4d35,#86d0a2);--greenbg:light-dark(#e4f1e8,#173325);--strip:#1d4d35;--red:light-dark(#b3151f,#ff8080);--redbg:light-dark(#fbe7e8,#3b1719);--focus:light-dark(#0b57d0,#8ab4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+a{color:var(--green)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.top{background:var(--yellow);color:var(--onyellow);padding:22px 0 20px}
+.topg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+.top h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+.top p{margin:6px 0 0;font-size:17px;max-width:60ch}
+.stats{display:flex;gap:28px;margin:0}
+.stats div{display:flex;flex-direction:column-reverse}
+.stats dt{font-size:14px;font-weight:600}
+.stats dd{margin:0;font:700 34px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;display:block;padding:12px 12px 10px;font:600 18px/1.2 "Barlow Condensed",sans-serif;color:var(--ink);text-decoration:none;border-bottom:4px solid transparent}
+.tabs a[aria-current=page]{border-color:var(--yellow)}
+.tabs a:hover{background:var(--panel)}
+.view{padding:24px 0 48px}
+.view[hidden]{display:none}
+.vhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+.vhead h2{font-size:clamp(28px,3.4vw,38px)}
+.vhead p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);font-weight:600}
+.btn:hover{background:var(--panel)}
+.btn.primary{background:var(--strip);border-color:var(--strip);color:#fff}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.ghost{border-color:transparent;background:none;text-decoration:underline;padding-inline:6px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px}
+.panel h3{font-size:24px;margin-bottom:6px}
+.sub{color:var(--muted);font-size:15px;margin:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
+.chip{flex:none;min-height:40px;padding:6px 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toggle{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;min-height:44px}
+.toggle input{width:20px;height:20px;accent-color:var(--strip)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+.qcard{border:2px solid var(--ink);border-radius:8px;background:var(--bg);overflow:hidden}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--strip);color:#fff;padding:9px 16px;font:600 17px/1.2 "Barlow Condensed",sans-serif}
+.strip span:last-child{opacity:.85;font-weight:500;text-align:right}
+.qbody{padding:18px clamp(16px,3vw,28px) 22px}
+.qmeta{font-size:14px;color:var(--muted);font-weight:600;margin:0}
+.qtext{font:600 clamp(20px,2.3vw,25px)/1.3 Barlow,sans-serif;margin:6px 0 18px;letter-spacing:0}
+.choices{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.choice{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:11px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--panel);min-height:50px;font-size:17px;line-height:1.4}
+.choice:hover:not([disabled]){border-color:var(--ink)}
+.choice[disabled]{cursor:default}
+.choice .k{flex:none;width:28px;height:28px;margin-top:-1px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font:700 15px/1 "Barlow Condensed",sans-serif}
+.choice.sel{border-color:var(--ink);background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.choice.right{border-color:var(--green);background:var(--greenbg)}
+.choice.right .k{background:var(--green);border-color:var(--green);color:var(--bg)}
+.choice.wrong{border-color:var(--red);background:var(--redbg)}
+.choice.wrong .k{background:var(--red);border-color:var(--red);color:var(--bg)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:6px;border-left:5px solid var(--green);background:var(--greenbg)}
+.fb.no{border-color:var(--red);background:var(--redbg)}
+.fb b{font-family:"Barlow Condensed",sans-serif;font-size:20px}
+.fb p{margin:4px 0 0}
+.fb small{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.qact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.kbd{color:var(--muted);font-size:14px;margin-left:auto}
+.big{font:700 clamp(56px,7vw,76px)/1 "Barlow Condensed",sans-serif}
+.bars{display:grid;gap:8px;margin:16px 0}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:15px}
+.bar .tr{height:12px;border-radius:6px;background:light-dark(#dfe6e1,#26362c);overflow:hidden}
+.bar .fi{height:100%;background:var(--green);border-radius:6px}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.bar button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button:focus-visible{outline:3px solid var(--focus)}
+.sep{border:0;border-top:1px solid var(--line);margin:16px 0}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.mstart{border:2px solid var(--ink);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.mstart .in{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.mstart ul{margin:0;padding-left:20px}
+.mstart .btn{align-self:flex-start;margin-top:auto}
+.mbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.timer{font:700 34px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--red)}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.qnav button{width:40px;height:40px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);font:600 15px "Barlow Condensed",sans-serif}
+.qnav button.ans{background:var(--panel);border-color:var(--ink)}
+.qnav button.flag{border-color:var(--yellow);box-shadow:inset 0 -5px 0 var(--yellow)}
+.qnav button.cur{background:var(--ink);color:var(--bg)}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:start}
+.verdict{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin-top:6px}
+.verdict.ok{color:var(--green)}.verdict.no{color:var(--red)}
+.rev{display:grid;gap:12px;margin-top:12px}
+.rev .item{border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.rev .item p{margin:4px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.okc{color:var(--green);font-weight:600}.noc{color:var(--red);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--panel)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.sgrid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+.mods{display:flex;flex-direction:column;gap:4px;position:sticky;top:64px}
+.mods button{text-align:left;border:0;background:none;padding:9px 12px;border-radius:6px;font-weight:600;min-height:40px}
+.mods button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.mods button:hover:not([aria-current=true]){background:var(--panel)}
+.note h3{font-size:clamp(28px,3vw,36px)}
+.note .lead{font-size:18px;margin:8px 0 16px;max-width:70ch}
+.note ul.pts{padding-left:20px;margin:0 0 18px;max-width:78ch}
+.note ul.pts li{margin-bottom:9px}
+.note h4{font:700 20px/1.2 "Barlow Condensed",sans-serif;margin:18px 0 8px}
+.traps{border-left:5px solid var(--yellow);background:var(--panel);padding:10px 16px;border-radius:0 6px 6px 0;max-width:78ch}
+.traps ul{margin:4px 0 0;padding-left:20px}
+.fcwrap{display:grid;place-items:center;gap:16px;padding:8px 0}
+.fc{width:min(100%,640px);min-height:300px;perspective:1200px;border:0;background:none;padding:0}
+.fcin{position:relative;width:100%;min-height:300px;transition:transform .45s ease;transform-style:preserve-3d}
+.fc.flip .fcin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;padding:28px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg);background:var(--greenbg);border-color:var(--green)}
+.face .ft{font:700 clamp(26px,3.6vw,36px)/1.15 "Barlow Condensed",sans-serif;max-width:22ch}
+.face .bk{font-size:clamp(18px,2.2vw,21px);line-height:1.45;max-width:40ch}
+.face small{color:var(--muted);font-weight:600}
+.fcact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.calcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.calc{border:1.5px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.calc h3{font-size:22px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+input[type=number],input[type=text],select{min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px;width:100%}
+input:focus,select:focus{border-color:var(--ink)}
+.out{background:var(--panel);border-radius:6px;padding:10px 12px}
+.out .r{font:700 30px/1.1 "Barlow Condensed",sans-serif}
+.out .w{font-size:14px;color:var(--muted);margin-top:4px}
+.drill{border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin-bottom:24px}
+.drill .qbody{display:grid;gap:12px}
+.dans{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.dans label{flex:0 1 260px}
+.steps{margin:6px 0 0;padding-left:20px}
+.path{list-style:none;margin:0;padding:0;position:relative}
+.path::before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:3px;background:var(--line)}
+.path li{position:relative;padding:0 0 20px 46px}
+.path li::before{content:"";position:absolute;left:5px;top:4px;width:19px;height:26px;border-radius:3px;background:var(--yellow);border:2px solid var(--onyellow)}
+.path li.opt::before{background:var(--bg);border-style:dashed;border-color:var(--muted)}
+.path h4{font:700 21px/1.15 "Barlow Condensed",sans-serif;margin:0 0 4px}
+.path p{margin:0;max-width:72ch}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.qset{display:grid;gap:14px}
+.qset fieldset{border:0;padding:0;margin:0}
+.qset legend{font-weight:600;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;padding:6px 14px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.verd{border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.verd .in{padding:18px}
+.verd .need{font:700 clamp(28px,3.4vw,38px)/1.05 "Barlow Condensed",sans-serif;margin:2px 0 10px}
+.verd ul{margin:8px 0 0;padding-left:20px}
+.status{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.status.open{background:var(--greenbg);color:var(--green)}
+.status.soon{background:var(--panel);color:var(--muted)}
+.status.grace{background:var(--redbg);color:var(--red)}
+.cl{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.cl label{display:flex;gap:12px;align-items:flex-start;padding:8px 10px;border-radius:6px;min-height:44px;cursor:pointer}
+.cl label:hover{background:var(--panel)}
+.cl input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--strip)}
+.cl input:checked+span{color:var(--muted);text-decoration:line-through}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.foot{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:14px}
+.foot p{margin:4px 0;max-width:90ch}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:20;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--bg);color:var(--ink);border-radius:10px;padding:22px;max-width:420px;width:100%;border:2px solid var(--ink)}
+.mbox p{margin:0 0 16px;font-size:17px}
+.mact{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+@media (max-width:900px){.pgrid,.res,.rgrid,.two{grid-template-columns:minmax(0,1fr)}.sgrid{grid-template-columns:minmax(0,1fr)}.mods{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}.mods button{flex:none;white-space:nowrap}}
+@media (max-width:600px){.topg{grid-template-columns:minmax(0,1fr)}.stats{gap:20px}.stats dd{font-size:28px}.kbd{display:none}.bar{grid-template-columns:7em minmax(0,1fr) 3.4em;font-size:14px}table{font-size:14px}th,td{padding:7px 6px}.choice{font-size:16px}}
+@media (min-width:901px){.res>.panel,.verd{position:sticky;top:64px}}
+.qcard{scroll-margin-top:64px}
+@media (prefers-reduced-motion:reduce){.fcin{transition:none}}
+</style>
+</head>
+<body>
+<noscript><p style="margin:0;padding:16px;background:#fbe7e8;color:#15201a">This study tool needs JavaScript turned on.</p></noscript>
+<header class="top">
+  <div class="wrap topg">
+    <div>
+      <h1>RI Pesticide Exam Prep</h1>
+      <p>For herbicide crews working toward the Rhode Island commercial license (core + RI law, closed book) and Category 2 Forest certification.</p>
+    </div>
+    <dl class="stats" aria-label="Your progress">
+      <div><dt>Answered</dt><dd id="stAns">0</dd></div>
+      <div><dt>Accuracy</dt><dd id="stAcc">–</dd></div>
+      <div><dt>Best license mock</dt><dd id="stMock">–</dd></div>
+    </dl>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <a href="#practice">Practice</a><a href="#mock">Mock exam</a><a href="#study">Study notes</a><a href="#cards">Flashcards</a><a href="#math">Math &amp; calculators</a><a href="#roadmap">Licensing roadmap</a><a href="#examday">Exam day</a>
+  </div>
+</nav>
+
+<main>
+<!-- PRACTICE -->
+<section class="view" id="v-practice" aria-labelledby="hPractice">
+  <div class="wrap">
+    <h2 id="hPractice" class="vis-hidden" style="position:absolute;left:-9999px">Practice</h2>
+    <div class="pgrid">
+      <div>
+        <div class="chips" id="chips" role="group" aria-label="Question topics"></div>
+        <label class="toggle"><input type="checkbox" id="missedOnly"> Only questions I've missed</label>
+        <div id="qcard"></div>
+      </div>
+      <aside class="panel" aria-labelledby="hReady">
+        <h3 id="hReady">Readiness for the license exam</h3>
+        <div class="big" id="readyPct">0%</div>
+        <p class="sub" id="readySub">of core and RI-law questions answered right on your last try</p>
+        <div class="bars" id="bars"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button class="btn primary" id="drillWeak">Drill my weakest topic</button>
+          <button class="btn ghost" id="resetAll">Reset progress</button>
+        </div>
+        <hr class="sep">
+        <p class="sub">Aim for 80%+ across every topic before you book. RIDEM doesn't publish the passing score on its exam page; 70% is the usual bar in most states, so the mock exam grades against that.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- MOCK -->
+<section class="view" id="v-mock" hidden aria-labelledby="hMock">
+  <div class="wrap" id="mockRoot"></div>
+</section>
+
+<!-- STUDY -->
+<section class="view" id="v-study" hidden aria-labelledby="hStudy">
+  <div class="wrap">
+    <div class="vhead"><div><h2 id="hStudy">Study notes</h2><p>Short, original summaries of what the license exam covers, with the RI numbers to memorize. Pair them with the free National Core Manual (link in the roadmap).</p></div></div>
+    <div class="sgrid">
+      <nav class="mods" id="mods" aria-label="Study topics"></nav>
+      <article class="note" id="note"></article>
+    </div>
+  </div>
+</section>
+
+<!-- FLASHCARDS -->
+<section class="view" id="v-cards" hidden aria-labelledby="hCards">
+  <div class="wrap">
+    <div class="vhead"><div><h2 id="hCards">Flashcards</h2><p>Tap the card (or press Space) to flip. Mark it and the deck brings back the ones you miss more often.</p></div>
+      <div class="chips" id="decks" role="group" aria-label="Decks" style="margin:0"></div></div>
+    <div class="fcwrap">
+      <button class="fc" id="fc" aria-live="polite"><div class="fcin"><div class="face front"><small id="fcDeck"></small><div class="ft" id="fcFront"></div><small>Tap to flip</small></div><div class="face back"><small id="fcBackT"></small><div class="bk" id="fcBack"></div></div></div></button>
+      <div class="fcact">
+        <button class="btn" id="fcAgain">Again</button>
+        <button class="btn primary" id="fcGot">Got it</button>
+      </div>
+      <p class="sub" id="fcCount"></p>
+    </div>
+  </div>
+</section>
+
+<!-- MATH -->
+<section class="view" id="v-math" hidden aria-labelledby="hMath">
+  <div class="wrap">
+    <div class="vhead"><div><h2 id="hMath">Math &amp; calculators</h2><p>Practice problems like the exam's, with the worked answer. The calculators below are for real jobs too.</p></div></div>
+    <div class="drill">
+      <div class="strip"><span>Practice problem</span><span id="drScore">0 of 0 right</span></div>
+      <div class="qbody">
+        <div class="fields" style="grid-template-columns:minmax(0,320px)">
+          <label class="f" for="drType">Problem type
+            <select id="drType">
+              <option value="mix">Mixed</option><option value="pct">Percent mix (backpack)</option><option value="basal">Basal bark mix</option><option value="tank">Product per tank</option><option value="cal">1/128-acre calibration</option><option value="area">Area and acres</option><option value="speed">Ground speed</option><option value="boom">Boom sprayer GPA</option><option value="ai">Active ingredient</option><option value="k">Rate per 1,000 sq ft</option>
+            </select></label>
+        </div>
+        <p class="qtext" id="drQ" style="margin:0"></p>
+        <form class="dans" id="drForm">
+          <label class="f" for="drIn"><span>Your answer <span id="drUnit" style="font-weight:500;color:var(--muted)"></span></span><input id="drIn" type="text" inputmode="decimal" autocomplete="off"></label>
+          <button class="btn primary" type="submit">Check</button>
+          <button class="btn" type="button" id="drNew">New problem</button>
+        </form>
+        <div id="drFb"></div>
+      </div>
+    </div>
+    <div class="calcs" id="calcs"></div>
+    <h3 style="font-size:24px;margin:28px 0 8px">Conversions to know</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Unit</th><th>Equals</th></tr></thead>
+      <tbody>
+        <tr><td>1 gallon</td><td>4 quarts = 8 pints = 16 cups = 128 fl oz ≈ 3,785 mL</td></tr>
+        <tr><td>1 quart</td><td>2 pints = 32 fl oz ≈ 946 mL</td></tr>
+        <tr><td>1 fl oz</td><td>2 tablespoons = 6 teaspoons ≈ 29.6 mL</td></tr>
+        <tr><td>1 acre</td><td>43,560 sq ft (about 208.7 × 208.7 ft) = 4,840 sq yd</td></tr>
+        <tr><td>1/128 acre</td><td>About 340 sq ft (18.5 × 18.5 ft)</td></tr>
+        <tr><td>1 mile</td><td>5,280 ft; 1 mph = 88 ft per minute</td></tr>
+        <tr><td>1 pound</td><td>16 oz (weight); 1 gallon of water ≈ 8.34 lb</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="view" id="v-roadmap" hidden aria-labelledby="hRoad">
+  <div class="wrap">
+    <div class="vhead"><div><h2 id="hRoad">Licensing roadmap</h2><p>How a contractor goes from zero to licensed in Rhode Island, checked against RIDEM's pages and rules on December 2, 2026. Fees and steps change; confirm with DEM before you pay.</p></div></div>
+    <div class="rgrid">
+      <div class="panel">
+        <h3>Which credential do you need?</h3>
+        <div class="qset" id="pf"></div>
+      </div>
+      <div class="verd" aria-live="polite">
+        <div class="strip"><span>Your answer</span><span>Based on RIGL 23-25 and 250-RICR-40-15-2</span></div>
+        <div class="in" id="pfOut"></div>
+      </div>
+    </div>
+    <h3 style="font-size:28px;margin:32px 0 14px">The path</h3>
+    <ol class="path">
+      <li><h4>Study the core manual and RI law</h4><p>The license exam is closed book. DEM lists three study sources: the National Pesticide Applicator Certification Core Manual, the RI Pesticide Control Act (RIGL 23-25) and the Rules and Regulations Relating to Pesticides (250-RICR-40-15-2). Use this tool's notes, practice and mock exams alongside them.</p></li>
+      <li class="opt"><h4>Optional: URI exam prep class</h4><p>URI's Pesticide Safety Education Program runs a 2.5-hour live Zoom class, offered monthly, for $175. Study materials arrive the day of the class, and it counts for 3 recertification credits once you're licensed.</p></li>
+      <li><h4>Take the commercial licensing exam online</h4><p>Sign up through DEM's Pesticide Safety &amp; IPM Training page. It's proctored online with a webcam (convenience fee $26.13), closed book, with results right after you finish. Can't test online? Email DEM to schedule it in person.</p></li>
+      <li><h4>Apply for the Commercial Applicator License</h4><p>Apply in DEM's DAFE permit portal: $30 a year, expiring each February 28. You'll need proof of financial responsibility: a $20,000 per-job bond, or insurance of $20,000/$40,000 bodily injury plus $25,000 property damage.</p></li>
+      <li class="opt"><h4>For restricted-use work: pass a category exam</h4><p>Category exams are open book; online, the only reference allowed is the Cornell manual for that category, and you'll show its cover to the webcam. For Category 2 that's Cornell's “Forest” manual (2006 edition, $49 at the Cornell Store); confirm the title when you register. Convenience fee $26.13.</p></li>
+      <li class="opt"><h4>Upgrade to Commercial Certification</h4><p>Upgrade in the DAFE portal: $45 a year, expiring each January 31, with a $50,000 per-job bond or $50,000/$100,000 bodily injury plus $50,000 property damage coverage. Certification covers general-use work too.</p></li>
+      <li><h4>Stay current</h4><p>Carry your card whenever you apply. Keep records for every application for 2 years and leave a written notice at each job. Renew on time, and earn 8 recertification credits every 5 years (8 per category for certification). Track your own credits; DEM doesn't.</p></li>
+    </ol>
+    <div class="two" style="margin-top:12px">
+      <div>
+        <h3 style="font-size:26px;margin-bottom:8px">Renewal calendar</h3>
+        <div class="scroll"><table>
+          <thead><tr><th>Credential</th><th>Renewal opens</th><th>Expires</th><th>Grace ends</th><th>Now</th></tr></thead>
+          <tbody id="renew"></tbody>
+        </table></div>
+        <p class="sub" style="margin-top:8px">From DEM's pesticide program page. DEM says it will enforce these deadlines starting with the 2027 renewal period; miss the grace period and you re-take the exam.</p>
+      </div>
+      <div>
+        <h3 style="font-size:26px;margin-bottom:8px">Who to call</h3>
+        <div class="scroll"><table>
+          <tbody>
+            <tr><td>RIDEM pesticide program (questions)</td><td class="num">401-222-2781</td></tr>
+            <tr><td>In-person exam scheduling</td><td>Susan.Cabeceiras@dem.ri.gov or Harold.puckett@dem.ri.gov</td></tr>
+            <tr><td>URI exam prep class (Steve Alm)</td><td class="num">401-874-5998</td></tr>
+            <tr><td>Emergency</td><td class="num">911</td></tr>
+            <tr><td>Poison Control</td><td class="num">1-800-222-1222</td></tr>
+            <tr><td>RIDEM 24-hour hotline (spills, emergencies)</td><td class="num">401-222-3070</td></tr>
+            <tr><td>NPIC pesticide information</td><td class="num">1-800-858-7378</td></tr>
+          </tbody></table></div>
+      </div>
+    </div>
+    <h3 style="font-size:26px;margin:28px 0 8px">Sources</h3>
+    <ul style="padding-left:20px;margin:0;max-width:90ch">
+      <li><a href="https://dem.ri.gov/natural-resources-bureau/agriculture-and-forest-environment/agriculture/pesticides/pesticide-safety-training">RIDEM: Pesticide Safety &amp; IPM Training (exam sign-up, fees, format)</a></li>
+      <li><a href="https://dem.ri.gov/natural-resources-bureau/agriculture-and-forest-environment/agriculture/pesticides">RIDEM: Pesticide licenses and renewal dates</a></li>
+      <li><a href="https://rules.sos.ri.gov/regulations/part/250-40-15-2">250-RICR-40-15-2, Rules and Regulations Relating to Pesticides</a></li>
+      <li><a href="https://webserver.rilegislature.gov/Statutes/TITLE23/23-25/INDEX.htm">RIGL 23-25, Pesticide Control Act</a></li>
+      <li><a href="https://www.epa.gov/system/files/documents/2022-09/national-pesticide-applicator-cert-core-manual-2014.pdf">National Pesticide Applicator Certification Core Manual (2014, free PDF from EPA)</a></li>
+      <li><a href="https://web.uri.edu/pse/pat-training/">URI Pesticide Safety Education Program: exam prep class</a></li>
+      <li><a href="https://www.cornellstore.com/books/cornell-cooperative-ext-pmep-manuals">Cornell Store: category manuals (Forest, Right-of-Way, Aquatic)</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- EXAM DAY -->
+<section class="view" id="v-examday" hidden aria-labelledby="hDay">
+  <div class="wrap">
+    <div class="vhead"><div><h2 id="hDay">Exam day</h2><p>The online exams run through a proctored test portal. Check these off the day before; your ticks are saved on this device.</p></div><button class="btn ghost" id="clReset">Clear checklist</button></div>
+    <div class="two">
+      <div>
+        <h3 style="font-size:24px;margin-bottom:6px">Computer and room</h3>
+        <ul class="cl" id="cl1"></ul>
+        <h3 style="font-size:24px;margin:18px 0 6px">Rules</h3>
+        <ul class="cl" id="cl2"></ul>
+      </div>
+      <div>
+        <h3 style="font-size:24px;margin-bottom:6px">Taking the test</h3>
+        <ul style="padding-left:20px;margin:0 0 18px">
+          <li>Read the whole question and every choice before answering. Watch for NOT and EXCEPT.</li>
+          <li>On math questions, write the formula and units first, then the numbers. Check that the answer is sensible: a backpack never needs a gallon of concentrate for a 2% mix.</li>
+          <li>Answer every question. Flag the hard ones, keep moving, and come back.</li>
+          <li>Change an answer only when you find a real reason, such as a later question that reminds you of the rule.</li>
+          <li>Know the RI numbers cold: 2-year records, 400/250-ft wells, the 25-acre woodland rule, on-site supervision, Feb 28 and Jan 31 expirations.</li>
+        </ul>
+        <div class="traps">
+          <b>Open-book category exam (Category 2 Forest)</b>
+          <ul>
+            <li>Only the Cornell manual is allowed, and you show its cover to the webcam first.</li>
+            <li>Tab the chapters before exam day, and mark the glossary, the index and the calibration pages.</li>
+            <li>Open book still runs on a clock. Know the material well enough to look up only details.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>A study aid, not an official RIDEM product.</b> Questions and notes are original, written from RIGL 23-25, 250-RICR-40-15-2, RIDEM's exam pages, the National Core Manual outline and product labels, checked December 2, 2026. The label is the law: always follow it and current DEM guidance.</p>
+    <p>Built for Pocasset Pokanoket Land Trust contractor training. Progress is saved only in this browser.</p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mText"><p id="mText"></p><div class="mact"><button class="btn" id="mNo">Cancel</button><button class="btn primary" id="mYes">OK</button></div></div></div>
+
+<script src="content.js" charset="utf-8"></script>
+<script src="questions.js" charset="utf-8"></script>
+<script>if (!window.PREP || !window.PREP.q || !window.PREP.q.length) document.querySelector('main').innerHTML = '<p style="padding:24px 16px;max-width:60ch;margin:0 auto">The question files didn’t load. Make sure content.js and questions.js sit in the same folder as index.html, then run node tools/check.js to find the problem.</p>';</script>
+<script>
+{
+const P = window.PREP;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'riPestPrep.v1';
+const TOP = Object.fromEntries(P.topics.map(t => [t.id, t]));
+const CORE = P.q.filter(q => TOP[q.t].core);
+const byId = Object.fromEntries(P.q.map(q => [q.id, q]));
+const def = () => ({q:{}, mocks:[], drill:{n:0,c:0}, cards:{}, check:{}, sel:'core', missed:false, deck:'all', mod:'ri', mock:null, pf:{}});
+let S = def();
+const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) S = Object.assign(def(), s); } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const fmt = (n, d = 2) => Number(n.toFixed(d)).toLocaleString('en-US', {maximumFractionDigits: d});
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+
+/* modal */
+let mCb = null;
+const ask = (text, yes, cb) => { $('#mText').textContent = text; $('#mYes').textContent = yes; mCb = cb; $('#modal').hidden = false; $('#mYes').focus(); };
+const closeM = () => { $('#modal').hidden = true; mCb = null; };
+$('#mNo').onclick = closeM;
+$('#mYes').onclick = () => { const cb = mCb; closeM(); cb && cb(); };
+$('#modal').addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); });
+
+/* header stats */
+function stats() {
+  const rec = Object.values(S.q); const n = rec.reduce((a, r) => a + r.n, 0), c = rec.reduce((a, r) => a + r.c, 0);
+  $('#stAns').textContent = n.toLocaleString('en-US');
+  $('#stAcc').textContent = n ? pct(c, n) + '%' : '–';
+  const best = S.mocks.filter(m => m.kind === 'core').reduce((a, m) => Math.max(a, pct(m.score, m.total)), -1);
+  $('#stMock').textContent = best >= 0 ? best + '%' : '–';
+}
+
+/* ---------- PRACTICE ---------- */
+let cur = null;
+const selOpts = [['core','All license-exam topics'], ...P.topics.filter(t => t.core).map(t => [t.id, t.short]), ['herb','Cat 2 forest'], ['all','Everything']];
+function poolFor(sel) { return sel === 'core' ? CORE : sel === 'all' ? P.q : P.q.filter(q => q.t === sel); }
+function renderChips() {
+  $('#chips').innerHTML = selOpts.map(([v, l]) => `<button class="chip" data-v="${v}" aria-pressed="${S.sel === v}">${esc(l)}</button>`).join('');
+  $('#missedOnly').checked = !!S.missed;
+}
+$('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.sel = b.dataset.v; save(); renderChips(); nextQ(); });
+$('#missedOnly').addEventListener('change', e => { S.missed = e.target.checked; save(); nextQ(); });
+function pick() {
+  let pool = poolFor(S.sel);
+  if (S.missed) pool = pool.filter(q => S.q[q.id] && S.q[q.id].last === 0);
+  if (!pool.length) return null;
+  if (pool.length > 1 && cur) pool = pool.filter(q => q.id !== cur.q.id);
+  const unseen = pool.filter(q => !S.q[q.id]);
+  if (unseen.length) return unseen[Math.floor(Math.random() * unseen.length)];
+  const minBox = Math.min(...pool.map(q => S.q[q.id].box));
+  const low = pool.filter(q => S.q[q.id].box === minBox).sort((a, b) => S.q[a.id].t - S.q[b.id].t);
+  return low[Math.floor(Math.random() * Math.min(4, low.length))];
+}
+function nextQ() {
+  const q = pick();
+  if (!q) { cur = null; $('#qcard').innerHTML = `<div class="qcard"><div class="strip"><span>Nothing here</span><span></span></div><div class="empty">${S.missed ? 'No missed questions in this topic. Nice work. Turn off “Only questions I’ve missed” to keep going.' : 'No questions in this set.'}</div></div>`; return; }
+  const rec = S.q[q.id];
+  cur = {q, order: shuffle([0, 1, 2, 3]), done: false, pick: -1, status: !rec ? 'New question' : rec.last ? 'You got this right last time' : 'You missed this last time'};
+  drawQ();
+}
+function drawQ() {
+  const {q, order, done, pick: pk, status} = cur;
+  const ch = order.map((ai, i) => {
+    let cls = 'choice';
+    if (done) { if (ai === 0) cls += ' right'; else if (i === pk) cls += ' wrong'; }
+    return `<li><button class="${cls}" data-i="${i}" ${done ? 'disabled' : ''}><span class="k">${'ABCD'[i]}</span><span>${esc(q.a[ai])}</span></button></li>`;
+  }).join('');
+  const ok = done && order[pk] === 0;
+  const fb = done ? `<div class="fb ${ok ? '' : 'no'}" role="status"><b>${ok ? 'Correct.' : 'Not quite. The answer is ' + 'ABCD'[order.indexOf(0)] + '.'}</b><p>${esc(q.e)}</p><small>Read more: ${esc(q.r)}</small></div>` : '';
+  $('#qcard').innerHTML = `<article class="qcard"><div class="strip"><span>${esc(TOP[q.t].name)}</span><span>${esc(q.r)}</span></div><div class="qbody"><p class="qmeta">${status}</p><p class="qtext">${esc(q.q)}</p><ol class="choices">${ch}</ol>${fb}<div class="qact">${done ? '<button class="btn primary" id="qNext">Next question</button>' : '<button class="btn" id="qSkip">Skip</button>'}<span class="kbd">Keys: A–D or 1–4 to answer, Enter for next</span></div></div></article>`;
+  if (done) $('#qNext').focus();
+}
+function answer(i) {
+  if (!cur || cur.done) return;
+  cur.done = true; cur.pick = i;
+  const ok = cur.order[i] === 0, id = cur.q.id;
+  const r = S.q[id] || {n:0, c:0, last:0, box:0, t:0};
+  r.n++; if (ok) r.c++; r.last = ok ? 1 : 0; r.box = ok ? Math.min(3, r.box + 1) : 0; r.t = Date.now();
+  S.q[id] = r; save(); drawQ(); bars(); stats();
+}
+$('#qcard').addEventListener('click', e => {
+  const b = e.target.closest('.choice'); if (b && !b.disabled) return answer(+b.dataset.i);
+  if (e.target.closest('#qNext') || e.target.closest('#qSkip')) nextQ();
+});
+document.addEventListener('keydown', e => {
+  if (view !== 'practice' || !cur || !$('#modal').hidden) return;
+  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  const k = e.key.toLowerCase(); const m = {a:0, b:1, c:2, d:3, '1':0, '2':1, '3':2, '4':3};
+  if (!cur.done && k in m) { e.preventDefault(); answer(m[k]); }
+  else if (cur.done && (k === 'enter' || k === 'n')) { e.preventDefault(); nextQ(); }
+});
+function topicStat(tid) {
+  const qs = P.q.filter(q => q.t === tid);
+  const right = qs.filter(q => S.q[q.id] && S.q[q.id].last === 1).length;
+  const seen = qs.filter(q => S.q[q.id]).length;
+  return {total: qs.length, right, seen};
+}
+function bars() {
+  const coreRight = CORE.filter(q => S.q[q.id] && S.q[q.id].last === 1).length;
+  $('#readyPct').textContent = pct(coreRight, CORE.length) + '%';
+  $('#readySub').textContent = `${coreRight} of ${CORE.length} core and RI-law questions answered right on your last try`;
+  $('#bars').innerHTML = P.topics.map(t => {
+    const s = topicStat(t.id);
+    return `<div class="bar"><button data-t="${t.id}" title="Practice ${esc(t.name)}">${esc(t.short)}</button><div class="tr" role="img" aria-label="${s.right} of ${s.total} right"><div class="fi" style="width:${pct(s.right, s.total)}%"></div></div><span class="v">${s.right}/${s.total}</span></div>`;
+  }).join('');
+}
+$('#bars').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (!b) return; S.sel = b.dataset.t; S.missed = false; save(); renderChips(); nextQ(); $('#qcard').scrollIntoView({block: 'nearest'}); });
+$('#drillWeak').onclick = () => {
+  const w = P.topics.filter(t => t.core).map(t => ({t, s: topicStat(t.id)})).sort((a, b) => (a.s.right / a.s.total) - (b.s.right / b.s.total) || a.s.seen - b.s.seen)[0];
+  S.sel = w.t.id; S.missed = false; save(); renderChips(); nextQ();
+};
+$('#resetAll').onclick = () => ask('Erase all practice history, mock scores, flashcard progress and checklist ticks on this device?', 'Erase', () => { const keep = {sel: S.sel, deck: S.deck, mod: S.mod}; S = Object.assign(def(), keep); save(); bars(); stats(); nextQ(); renderMock(); renderCard(); renderChecks(); drScore(); });
+
+/* ---------- MOCK EXAM ---------- */
+const KINDS = {
+  core: {name: 'License exam practice', n: 50, min: 60, blurb: ['50 questions weighted toward RI law and safety', '60-minute timer, closed book', 'Graded against a 70% target']},
+  cat2: {name: 'Category 2 forest primer', n: 25, min: 40, blurb: ['25 herbicide and forest-health questions', '40-minute timer', 'The real exam is open book with the Cornell Forest manual']}
+};
+let tick = null;
+function buildMock(kind) {
+  let ids = [];
+  if (kind === 'core') {
+    for (const [t, n] of Object.entries(P.blueprint)) ids.push(...shuffle(P.q.filter(q => q.t === t)).slice(0, n).map(q => q.id));
+    ids = shuffle(ids);
+  } else ids = shuffle(P.q.filter(q => q.t === 'herb')).slice(0, KINDS.cat2.n).map(q => q.id);
+  return {kind, ids, orders: ids.map(() => shuffle([0, 1, 2, 3])), ans: {}, flags: {}, i: 0, start: Date.now(), dur: KINDS[kind].min * 60, done: false};
+}
+function remaining() { const m = S.mock; return Math.max(0, Math.round(m.dur - (Date.now() - m.start) / 1000)); }
+const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+function renderMock() {
+  clearInterval(tick);
+  const root = $('#mockRoot'); const m = S.mock;
+  if (!m) {
+    const hist = S.mocks.slice(-8).reverse();
+    root.innerHTML = `<div class="vhead"><div><h2 id="hMock">Mock exam</h2><p>Timed practice exams drawn fresh from the bank each time. RIDEM doesn't publish its question count or time limit, so these are practice formats, not copies of the real thing.</p></div></div>
+      <div class="mgrid">${Object.entries(KINDS).map(([k, v]) => `<div class="mstart"><div class="strip"><span>${v.name}</span><span>${v.n} questions</span></div><div class="in"><ul>${v.blurb.map(b => `<li>${b}</li>`).join('')}</ul><button class="btn primary" data-start="${k}">Start ${v.min}-minute exam</button></div></div>`).join('')}</div>
+      <h3 style="font-size:24px;margin:28px 0 8px">Past attempts</h3>
+      ${hist.length ? `<div class="scroll"><table><thead><tr><th>Date</th><th>Exam</th><th class="num">Score</th><th>Result</th></tr></thead><tbody>${hist.map(h => `<tr><td>${esc(h.d)}</td><td>${esc(KINDS[h.kind].name)}</td><td class="num">${h.score}/${h.total} (${pct(h.score, h.total)}%)</td><td>${pct(h.score, h.total) >= 70 ? '<span class="okc">At or above 70%</span>' : '<span class="noc">Below 70%</span>'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">No attempts yet. Take one once you’ve worked through some practice questions.</p>'}`;
+    return;
+  }
+  if (m.done) return renderResults();
+  const q = byId[m.ids[m.i]], order = m.orders[m.i], chosen = m.ans[m.i];
+  const answered = Object.keys(m.ans).length;
+  root.innerHTML = `<div class="mbar"><div><h2 id="hMock" style="font-size:30px">${KINDS[m.kind].name}</h2><p class="sub">${answered} of ${m.ids.length} answered</p></div><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span class="timer" id="timer" aria-label="Time left">${mmss(remaining())}</span><button class="btn" id="mQuit">Quit</button><button class="btn primary" id="mSubmit">Submit exam</button></div></div>
+    <article class="qcard"><div class="strip"><span>Question ${m.i + 1} of ${m.ids.length}</span><span>${esc(TOP[q.t].short)}</span></div><div class="qbody"><p class="qtext">${esc(q.q)}</p><ol class="choices">${order.map((ai, i) => `<li><button class="choice${chosen === i ? ' sel' : ''}" data-mi="${i}" aria-pressed="${chosen === i}"><span class="k">${'ABCD'[i]}</span><span>${esc(q.a[ai])}</span></button></li>`).join('')}</ol>
+    <div class="qact"><button class="btn" id="mPrev" ${m.i === 0 ? 'disabled' : ''}>Previous</button><button class="btn" id="mNext" ${m.i === m.ids.length - 1 ? 'disabled' : ''}>Next</button><button class="btn ghost" id="mFlag">${m.flags[m.i] ? 'Unflag' : 'Flag for review'}</button><span class="kbd">Keys: A–D to answer, ← → to move</span></div></div></article>
+    <div class="qnav" aria-label="Jump to question">${m.ids.map((_, i) => `<button data-j="${i}" class="${m.ans[i] !== undefined ? 'ans' : ''} ${m.flags[i] ? 'flag' : ''} ${i === m.i ? 'cur' : ''}" aria-label="Question ${i + 1}${m.ans[i] !== undefined ? ', answered' : ''}${m.flags[i] ? ', flagged' : ''}">${i + 1}</button>`).join('')}</div>`;
+  tick = setInterval(() => { const r = remaining(); const t = $('#timer'); if (t) { t.textContent = mmss(r); t.classList.toggle('low', r < 300); } if (r <= 0) finishMock(); }, 1000);
+  if (remaining() <= 0) finishMock();
+}
+function keepQ() { const c = $('#mockRoot .qcard'); if (c && c.getBoundingClientRect().top < 56) c.scrollIntoView({block: 'start'}); }
+function finishMock() {
+  clearInterval(tick); const m = S.mock; if (!m || m.done) return;
+  m.done = true; let score = 0;
+  m.ids.forEach((id, i) => { const ok = m.ans[i] !== undefined && m.orders[i][m.ans[i]] === 0; if (ok) score++;
+    const r = S.q[id] || {n:0, c:0, last:0, box:0, t:0}; r.n++; if (ok) r.c++; r.last = ok ? 1 : 0; r.box = ok ? Math.min(3, r.box + 1) : 0; r.t = Date.now(); S.q[id] = r; });
+  m.score = score; const d = new Date();
+  S.mocks.push({d: d.toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'}), kind: m.kind, score, total: m.ids.length});
+  save(); stats(); bars(); renderMock();
+}
+function renderResults() {
+  const m = S.mock, total = m.ids.length, p = pct(m.score, total), pass = p >= 70;
+  const byT = {};
+  m.ids.forEach((id, i) => { const t = byId[id].t; byT[t] = byT[t] || {n: 0, c: 0}; byT[t].n++; if (m.ans[i] !== undefined && m.orders[i][m.ans[i]] === 0) byT[t].c++; });
+  const missed = m.ids.map((id, i) => ({q: byId[id], i})).filter(x => !(m.ans[x.i] !== undefined && m.orders[x.i][m.ans[x.i]] === 0));
+  $('#mockRoot').innerHTML = `<div class="vhead"><div><h2 id="hMock">${KINDS[m.kind].name}: results</h2></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="mAgain">New exam</button><button class="btn" id="mMissed">Practice what I missed</button></div></div>
+    <div class="res"><div class="panel"><div class="big">${p}%</div><p class="sub">${m.score} of ${total} correct</p><p class="verdict ${pass ? 'ok' : 'no'}">${pass ? 'At or above the 70% target' : 'Below the 70% target'}</p><p class="sub">${pass ? (p >= 80 ? 'Consistent scores like this mean you’re ready to book.' : 'Close. Get to 80% on a couple of fresh mocks before you book.') : 'Work the weak topics below, then take a fresh mock.'}</p>
+      <div class="bars">${Object.entries(byT).sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n).map(([t, v]) => `<div class="bar"><span>${esc(TOP[t].short)}</span><div class="tr"><div class="fi" style="width:${pct(v.c, v.n)}%"></div></div><span class="v">${v.c}/${v.n}</span></div>`).join('')}</div></div>
+    <div><h3 style="font-size:24px">${missed.length ? `Review the ${missed.length} you missed` : 'Perfect score. Nothing to review.'}</h3><div class="rev">${missed.map(({q, i}) => { const yours = m.ans[i] !== undefined ? q.a[m.orders[i][m.ans[i]]] : null; return `<div class="item"><span class="tag">${esc(TOP[q.t].short)}</span><p><b>${esc(q.q)}</b></p><p class="noc">${yours ? 'You: ' + esc(yours) : 'Not answered'}</p><p class="okc">Answer: ${esc(q.a[0])}</p><p class="sub">${esc(q.e)} <i>(${esc(q.r)})</i></p></div>`; }).join('')}</div></div></div>`;
+}
+$('#mockRoot').addEventListener('click', e => {
+  const t = e.target; const m = S.mock;
+  const st = t.closest('[data-start]'); if (st) { S.mock = buildMock(st.dataset.start); save(); return renderMock(); }
+  if (!m) return;
+  const c = t.closest('[data-mi]'); if (c) { m.ans[m.i] = +c.dataset.mi; save(); return renderMock(); }
+  const j = t.closest('[data-j]'); if (j) { m.i = +j.dataset.j; save(); renderMock(); return keepQ(); }
+  if (t.closest('#mPrev') && m.i > 0) { m.i--; save(); renderMock(); return keepQ(); }
+  if (t.closest('#mNext') && m.i < m.ids.length - 1) { m.i++; save(); renderMock(); return keepQ(); }
+  if (t.closest('#mFlag')) { m.flags[m.i] = !m.flags[m.i]; save(); return renderMock(); }
+  if (t.closest('#mSubmit')) { const left = m.ids.length - Object.keys(m.ans).length; return ask(left ? `Submit with ${left} unanswered? Unanswered questions count as wrong.` : 'Submit the exam and see your score?', 'Submit', finishMock); }
+  if (t.closest('#mQuit')) return ask('Quit this exam? It won’t be scored.', 'Quit exam', () => { S.mock = null; save(); renderMock(); });
+  if (t.closest('#mAgain')) { S.mock = null; save(); return renderMock(); }
+  if (t.closest('#mMissed')) { S.mock = null; S.missed = true; S.sel = m.kind === 'cat2' ? 'herb' : 'core'; save(); renderMock(); renderChips(); location.hash = 'practice'; nextQ(); }
+});
+document.addEventListener('keydown', e => {
+  const m = S.mock; if (view !== 'mock' || !m || m.done || !$('#modal').hidden) return;
+  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  const k = e.key.toLowerCase(); const map = {a:0, b:1, c:2, d:3, '1':0, '2':1, '3':2, '4':3};
+  if (k in map) { m.ans[m.i] = map[k]; save(); renderMock(); }
+  else if (k === 'arrowright' && m.i < m.ids.length - 1) { m.i++; save(); renderMock(); }
+  else if (k === 'arrowleft' && m.i > 0) { m.i--; save(); renderMock(); }
+});
+
+/* ---------- STUDY ---------- */
+function renderStudy() {
+  $('#mods').innerHTML = P.modules.map(md => `<button data-m="${md.t}" aria-current="${S.mod === md.t}">${esc(md.title)}</button>`).join('');
+  const md = P.modules.find(x => x.t === S.mod) || P.modules[0];
+  const s = topicStat(md.t);
+  $('#note').innerHTML = `<h3>${esc(md.title)}</h3><p class="lead">${esc(md.lead)}</p><ul class="pts">${md.points.map(p => `<li>${p}</li>`).join('')}</ul>
+    ${md.rows.length ? `<h4>Numbers and facts to know</h4><div class="scroll"><table><thead><tr><th>Item</th><th>Value</th><th>Source</th></tr></thead><tbody>${md.rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    ${md.traps.length ? `<h4>Watch for</h4><div class="traps"><ul>${md.traps.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
+    <div class="qact"><button class="btn primary" data-go="${md.t}">Practice ${s.total} ${esc(TOP[md.t].short)} questions</button><span class="sub">You've got ${s.right} right so far.</span></div>`;
+}
+$('#mods').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; S.mod = b.dataset.m; save(); renderStudy(); $('#note').scrollIntoView({block: 'nearest'}); });
+$('#note').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; S.sel = b.dataset.go; S.missed = false; save(); renderChips(); location.hash = 'practice'; nextQ(); });
+
+/* ---------- FLASHCARDS ---------- */
+const DECKS = [['all', 'All cards'], ['ri', 'RI numbers'], ['core', 'Core concepts'], ['herb', 'Herbicides']];
+let card = -1;
+function deckIdx() { return P.flash.map((f, i) => i).filter(i => S.deck === 'all' || P.flash[i][2] === S.deck); }
+function pickCard() {
+  const idx = deckIdx(); const cand = idx.filter(i => i !== card);
+  const pool = cand.length ? cand : idx; const min = Math.min(...pool.map(i => S.cards[i] || 0));
+  const low = pool.filter(i => (S.cards[i] || 0) === min); card = low[Math.floor(Math.random() * low.length)];
+}
+function renderCard() {
+  $('#decks').innerHTML = DECKS.map(([v, l]) => `<button class="chip" data-d="${v}" aria-pressed="${S.deck === v}">${l}</button>`).join('');
+  if (card < 0 || !deckIdx().includes(card)) pickCard();
+  const f = P.flash[card]; $('#fc').classList.remove('flip');
+  $('#fcDeck').textContent = {ri: 'RI numbers', core: 'Core concept', herb: 'Herbicides'}[f[2]];
+  $('#fcFront').textContent = f[0]; $('#fcBackT').textContent = f[0]; $('#fcBack').textContent = f[1];
+  const idx = deckIdx(); const got = idx.filter(i => (S.cards[i] || 0) >= 2).length;
+  $('#fcCount').textContent = `${got} of ${idx.length} cards marked “got it” at least twice`;
+}
+$('#decks').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; S.deck = b.dataset.d; save(); card = -1; renderCard(); });
+$('#fc').onclick = () => $('#fc').classList.toggle('flip');
+const mark = ok => { S.cards[card] = ok ? Math.min(4, (S.cards[card] || 0) + 1) : 0; save(); pickCard(); renderCard(); };
+$('#fcGot').onclick = () => mark(true); $('#fcAgain').onclick = () => mark(false);
+document.addEventListener('keydown', e => {
+  if (view !== 'cards' || !$('#modal').hidden || ['INPUT', 'SELECT'].includes(document.activeElement.tagName)) return;
+  if (e.key === ' ' && document.activeElement !== $('#fc')) { e.preventDefault(); $('#fc').classList.toggle('flip'); }
+  else if (e.key === 'ArrowRight') mark(true); else if (e.key === 'ArrowLeft') mark(false);
+});
+
+/* ---------- MATH DRILLS ---------- */
+const R = a => a[Math.floor(Math.random() * a.length)];
+const ri = (lo, hi, st = 1) => lo + st * Math.floor(Math.random() * ((hi - lo) / st + 1));
+const GEN = {
+  pct() { const g = R([1, 2, 3, 4, 5]), p = R([0.5, 1, 1.5, 2, 2.5, 3, 5]); const a = p / 100 * g * 128;
+    return {q: `You need a ${p}% solution in a ${g}-gallon backpack. How many fluid ounces of product go in?`, a, u: 'fl oz', d: 2, w: [`fl oz = % ÷ 100 × gallons × 128`, `${p} ÷ 100 × ${g} × 128 = ${fmt(a)} fl oz`]}; },
+  basal() { const g = R([1, 2, 3, 5]), p = R([15, 20, 25, 30]); const a = p / 100 * g;
+    return {q: `Make ${g} gallon${g > 1 ? 's' : ''} of a ${p}% basal bark mix. How many gallons of herbicide concentrate?`, a, u: 'gallons', d: 2, w: [`gallons of herbicide = % ÷ 100 × total gallons`, `${p} ÷ 100 × ${g} = ${fmt(a)} gal (${fmt(a * 128, 1)} fl oz); top up with ${fmt(g - a)} gal of basal oil`]}; },
+  tank() { const u = R(['qt', 'fl oz']), r = u === 'qt' ? R([0.5, 1, 1.5, 2, 3]) : R([8, 12, 16, 24, 32]), gpa = R([10, 15, 20, 25, 30, 40]), t = R([50, 100, 150, 200, 300]); const ac = t / gpa, a = ac * r;
+    return {q: `The label rate is ${r} ${u} per acre. Your sprayer puts out ${gpa} gallons per acre and holds ${t} gallons. How much product goes in a full tank?`, a, u, d: 2, w: [`acres per tank = tank gallons ÷ GPA = ${t} ÷ ${gpa} = ${fmt(ac)}`, `product = acres per tank × rate = ${fmt(ac)} × ${r} = ${fmt(a)} ${u}`]}; },
+  cal() { if (Math.random() < .5) { const s = ri(20, 45), o = ri(12, 40); return {q: `Spraying a 1/128-acre square (about 340 sq ft) takes you ${s} seconds. Spraying into a bucket for ${s} seconds catches ${o} fl oz. What's your rate in gallons per acre?`, a: o, u: 'GPA', d: 1, w: ['With the 1/128-acre method, fluid ounces caught = gallons per acre', `${o} fl oz caught = ${o} GPA`]}; }
+    const o = ri(16, 40), t = R([2, 3, 4]); const a = t / o; return {q: `Your 1/128-acre calibration caught ${o} fl oz, and your backpack holds ${t} gallons. How many acres does one fill cover?`, a, u: 'acres', d: 3, w: [`GPA = fl oz caught = ${o}`, `acres per fill = ${t} ÷ ${o} = ${fmt(a, 3)} acres (${fmt(a * 43560, 0)} sq ft)`]}; },
+  area() { const sh = R(['rect', 'rect', 'circle', 'tri']);
+    if (sh === 'rect') { const L = ri(80, 400, 10), W = ri(60, 300, 10); const a = L * W / 43560; return {q: `A treatment area is ${L} ft by ${W} ft. How many acres is it?`, a, u: 'acres', d: 2, w: [`sq ft = ${L} × ${W} = ${(L * W).toLocaleString('en-US')}`, `acres = sq ft ÷ 43,560 = ${fmt(a)} acres`]}; }
+    if (sh === 'circle') { const r = ri(20, 120, 5); const a = Math.PI * r * r; return {q: `A round infestation has a ${r}-ft radius. How many square feet is it?`, a, u: 'sq ft', d: 0, t: 0.01, w: [`area = π × r × r`, `3.1416 × ${r} × ${r} = ${fmt(a, 0)} sq ft (using 3.14 gives ${fmt(3.14 * r * r, 0)})`]}; }
+    const b = ri(100, 400, 10), h = ri(80, 300, 10); const a = b * h / 2 / 43560; return {q: `A triangular corner has a ${b}-ft base and is ${h} ft high. How many acres is it?`, a, u: 'acres', d: 2, w: [`area = ½ × base × height = ½ × ${b} × ${h} = ${(b * h / 2).toLocaleString('en-US')} sq ft`, `÷ 43,560 = ${fmt(a)} acres`]}; },
+  speed() { const f = R([88, 132, 176, 200, 264, 300]), s = ri(15, 60); const a = f * 60 / (s * 88);
+    return {q: `You cover ${f} feet in ${s} seconds. What's your speed in mph?`, a, u: 'mph', d: 2, w: [`mph = feet × 60 ÷ (seconds × 88)`, `${f} × 60 ÷ (${s} × 88) = ${fmt(a)} mph`]}; },
+  boom() { const g = R([0.2, 0.25, 0.3, 0.4, 0.5]), m = R([3, 4, 5, 6, 8]), w = R([15, 20, 30]); const a = g * 5940 / (m * w);
+    return {q: `A boom has nozzles ${w} inches apart, each putting out ${g} gallons per minute, at ${m} mph. What's the rate in gallons per acre?`, a, u: 'GPA', d: 1, w: [`GPA = GPM × 5,940 ÷ (mph × nozzle spacing in inches)`, `${g} × 5,940 ÷ (${m} × ${w}) = ${fmt(a, 1)} GPA`]}; },
+  ai() { if (Math.random() < .5) { const c = R([2, 3, 4, 6]), n = R([0.25, 0.5, 0.75, 1, 1.5]), ac = R([1, 2, 5, 10]); const gal = n / c * ac, a = gal * 128;
+      return {q: `A liquid product has ${c} lb of active ingredient per gallon. You need ${n} lb of active ingredient per acre on ${ac} acre${ac > 1 ? 's' : ''}. How many fluid ounces of product?`, a, u: 'fl oz', d: 1, w: [`gallons per acre = ${n} ÷ ${c} = ${fmt(n / c, 4)}`, `× ${ac} acre${ac > 1 ? 's' : ''} = ${fmt(gal, 4)} gal × 128 = ${fmt(a, 1)} fl oz`]}; }
+    const p = R([40, 50, 60, 75, 80]), n = R([0.5, 1, 1.5, 2]), ac = R([1, 2, 4, 5]); const a = n / (p / 100) * ac;
+    return {q: `A dry product is ${p}% active ingredient. You need ${n} lb of active ingredient per acre on ${ac} acre${ac > 1 ? 's' : ''}. How many pounds of product?`, a, u: 'lb', d: 2, w: [`lb of product per acre = ${n} ÷ ${p / 100} = ${fmt(n / (p / 100))}`, `× ${ac} acre${ac > 1 ? 's' : ''} = ${fmt(a)} lb`]}; },
+  k() { const r = R([0.5, 1, 1.5, 2, 3]), L = ri(40, 200, 10), W = ri(30, 150, 10); const a = r * L * W / 1000;
+    return {q: `The label rate is ${r} fl oz per 1,000 sq ft. The area is ${L} ft by ${W} ft. How many fluid ounces do you need?`, a, u: 'fl oz', d: 1, w: [`area = ${L} × ${W} = ${(L * W).toLocaleString('en-US')} sq ft = ${fmt(L * W / 1000)} thousand sq ft`, `${r} × ${fmt(L * W / 1000)} = ${fmt(a, 1)} fl oz`]}; }
+};
+let prob = null;
+function newProb() {
+  const ty = $('#drType').value; const k = ty === 'mix' ? R(Object.keys(GEN)) : ty; prob = GEN[k]();
+  $('#drQ').textContent = prob.q; $('#drUnit').textContent = '(' + prob.u + ')'; $('#drIn').value = ''; $('#drFb').innerHTML = '';
+}
+function drScore() { $('#drScore').textContent = `${S.drill.c} of ${S.drill.n} right`; }
+$('#drForm').addEventListener('submit', e => {
+  e.preventDefault(); if (!prob) return;
+  const v = parseFloat($('#drIn').value.replace(/,/g, '')); if (isNaN(v)) { $('#drFb').innerHTML = '<div class="fb no"><b>Enter a number.</b></div>'; return; }
+  const tol = Math.max(prob.t !== undefined ? prob.a * prob.t : prob.a * 0.02, 0.5 * Math.pow(10, -prob.d)); const ok = Math.abs(v - prob.a) <= tol;
+  if (!prob.checked) { S.drill.n++; if (ok) S.drill.c++; prob.checked = true; save(); drScore(); }
+  $('#drFb').innerHTML = `<div class="fb ${ok ? '' : 'no'}" role="status"><b>${ok ? 'Correct.' : 'Not quite.'} The answer is ${fmt(prob.a, prob.d)} ${esc(prob.u)}.</b><ol class="steps">${prob.w.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>`;
+});
+$('#drNew').onclick = newProb; $('#drType').onchange = newProb;
+
+/* ---------- CALCULATORS ---------- */
+const CALCS = [
+  {id: 'c1', h: 'Percent mix', f: [['Tank size (gal)', 4], ['Mix strength (%)', 2]], run([g, p]) { const oz = p / 100 * g * 128; return [`${fmt(oz, 1)} fl oz`, `${fmt(oz * 29.5735, 0)} mL of product (${fmt(oz / 128, 3)} gal). Fill with water or carrier to ${fmt(g, 2)} gal. ${p}% × ${g} gal × 128.`]; }},
+  {id: 'c2', h: 'Product per tank', f: [['Label rate per acre', 2], ['Rate unit', 'qt', ['fl oz', 'pt', 'qt', 'gal', 'oz (dry)', 'lb']], ['Sprayer output (GPA)', 20], ['Tank size (gal)', 100]], run([r, u, gpa, t]) { if (!gpa) return ['–', 'Enter your gallons per acre.']; const ac = t / gpa; return [`${fmt(ac * r, 2)} ${u}`, `One tank covers ${fmt(ac, 2)} acres (${t} ÷ ${gpa}); × ${r} ${u} per acre.`]; }},
+  {id: 'c3', h: 'Backpack calibration (1/128 acre)', f: [['Seconds for 340 sq ft', 30], ['Fl oz caught', 24], ['Backpack (gal)', 4]], run([s, o, t]) { if (!o) return ['–', 'Enter the ounces you caught.']; return [`${fmt(o, 1)} GPA`, `Fl oz caught = gallons per acre. One ${t}-gal fill covers ${fmt(t / o, 3)} acres (${fmt(t / o * 43560, 0)} sq ft) at your ${s}-second pace.`]; }},
+  {id: 'c4', h: 'Area and acres', f: [['Shape', 'Rectangle', ['Rectangle', 'Circle', 'Triangle']], ['Length, radius or base (ft)', 200], ['Width or height (ft)', 150]], run([sh, a, b]) { const sq = sh === 'Circle' ? Math.PI * a * a : sh === 'Triangle' ? a * b / 2 : a * b; return [`${fmt(sq / 43560, 3)} acres`, `${fmt(sq, 0)} sq ft. ${sh === 'Circle' ? 'π × r²' : sh === 'Triangle' ? '½ × base × height' : 'length × width'} ÷ 43,560.${sh === 'Circle' ? ' (Width is ignored.)' : ''}`]; }},
+  {id: 'c5', h: 'Boom sprayer', f: [['Nozzle output (GPM)', 0.3], ['Speed (mph)', 4], ['Nozzle spacing (in)', 20], ['Target GPA, optional', 20]], run([g, m, w, tg]) { if (!m || !w) return ['–', 'Enter speed and spacing.']; const gpa = g * 5940 / (m * w); return [`${fmt(gpa, 1)} GPA`, `GPM × 5,940 ÷ (mph × spacing).${tg ? ` For ${tg} GPA you need ${fmt(tg * m * w / 5940, 3)} GPM per nozzle.` : ''}`]; }},
+  {id: 'c6', h: 'Ground speed', f: [['Distance (ft)', 176], ['Time (seconds)', 30]], run([f, s]) { if (!s) return ['–', 'Enter the seconds.']; return [`${fmt(f * 60 / (s * 88), 2)} mph`, `feet × 60 ÷ (seconds × 88). Time a 176- or 200-ft course at your working pace.`]; }}
+];
+function renderCalcs() {
+  $('#calcs').innerHTML = CALCS.map(c => `<div class="calc" id="${c.id}"><h3>${c.h}</h3><div class="fields">${c.f.map((f, i) => `<label class="f" for="${c.id}-${i}">${f[0]}${f[2] ? `<select id="${c.id}-${i}">${f[2].map(o => `<option${o === f[1] ? ' selected' : ''}>${o}</option>`).join('')}</select>` : `<input id="${c.id}-${i}" type="number" inputmode="decimal" step="any" min="0" value="${f[1]}">`}</label>`).join('')}</div><div class="out" aria-live="polite"><div class="r"></div><div class="w"></div></div></div>`).join('');
+  CALCS.forEach(c => { const el = $('#' + c.id); const go = () => { const v = c.f.map((f, i) => { const x = $(`#${c.id}-${i}`).value; return f[2] ? x : (parseFloat(x) || 0); }); const [r, w] = c.run(v); el.querySelector('.r').textContent = r; el.querySelector('.w').textContent = w; }; el.addEventListener('input', go); go(); });
+}
+
+/* ---------- ROADMAP ---------- */
+const PFQ = [
+  ['hire', 'Will you apply pesticides for pay, on land you or your employer don’t own or rent?', [['y', 'Yes'], ['n', 'No']]],
+  ['rup', 'Any restricted-use or state-limited-use products? Look for the RESTRICTED USE banner atop the label; outdoor neonicotinoids and the groundwater list count too.', [['n', 'No, general use only'], ['y', 'Yes'], ['u', 'Not sure']]],
+  ['site', 'Where will most of the work be? (pick all that apply)', [['2', 'Forest and woodland'], ['6', 'Roadsides, utility and rail lines'], ['5A', 'In ponds or streams'], ['3A', 'Yard and street trees'], ['3B', 'Lawns and landscape beds']], true],
+  ['crew', 'Will crew members ever apply when no licensed or certified person is on site?', [['n', 'No, someone licensed is always there'], ['y', 'Yes']]]
+];
+const CATN = {'2': 'Category 2, Forest', '6': 'Category 6, Right-of-Way', '5A': 'Category 5A, Aquatic Weed Control', '3A': 'Category 3A, Shade Tree', '3B': 'Category 3B, Custom Grounds'};
+function renderPF() {
+  const a = S.pf;
+  $('#pf').innerHTML = PFQ.map(([k, q, opts, multi]) => `<fieldset><legend>${q}</legend><div class="seg">${opts.map(([v, l]) => { const on = multi ? (a[k] || []).includes(v) : a[k] === v; return `<button type="button" data-k="${k}" data-v="${v}" ${multi ? 'data-multi="1"' : ''} aria-pressed="${on}">${l}</button>`; }).join('')}</div></fieldset>`).join('');
+  const out = [], bul = []; let need;
+  const cats = (a.site || []).map(c => CATN[c]);
+  if (!a.hire) { need = 'Answer the questions to see what you need'; }
+  else if (a.hire === 'n') {
+    need = a.rup === 'y' ? 'Restricted-use products still need certification' : 'No RI license needed for general-use work on your own land';
+    bul.push(a.rup === 'y' ? 'Restricted-use and state-limited-use products require a certified applicator (or direct supervision by one). Ask DEM which certification fits your situation.' : 'Treating land you or your employer own or rent with general-use products is exempt. Follow every label, and the well, water and school rules still apply.');
+  } else if (a.rup === 'y') {
+    need = 'Commercial Certification' + (cats.length ? ' in ' + cats.join(' and ') : ' in the category for each site');
+    bul.push('Pass the commercial licensing exam (closed book), then each category exam (open book, Cornell manual).', 'Certification covers general-use work too, so you won’t need a separate license.', 'Bond or insurance: $50,000 per job, or $50,000/$100,000 bodily injury plus $50,000 property damage.');
+    if ((a.site || []).includes('2')) bul.push('Restricted-use or state-limited-use products on woodland over 25 acres need prior DEM approval.');
+  } else {
+    need = 'Commercial Applicator License';
+    bul.push('That’s the closed-book licensing exam. Most invasive-plant herbicides (glyphosate, triclopyr, imazapyr, aminopyralid products) are general use, but check each label’s top panel: picloram products such as Tordon K are restricted use.', 'Bond or insurance: $20,000 per job, or $20,000/$40,000 bodily injury plus $25,000 property damage.');
+    if (a.rup === 'u') bul.push('Not sure about restricted use? Read the top of the front panel. If any product says RESTRICTED USE PESTICIDE, you need certification for it.');
+    if (cats.length) bul.push(`Adding ${cats.join(' and ')} certification later lets you use restricted-use products there, and it’s a stronger credential for bids.`);
+  }
+  if (a.hire === 'y' && a.crew === 'y') bul.push('Every crew member who applies without a licensed or certified person physically present needs their own license or certification. RI’s direct supervision means on site.');
+  if ((a.site || []).includes('5A')) bul.push('Any application to RI surface waters needs DEM approval first, and wetland work can need permits.');
+  $('#pfOut').innerHTML = `<p class="sub">You need</p><p class="need">${esc(need)}</p>${bul.length ? `<ul>${bul.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : '<p class="sub">Pick an answer for each question on the left.</p>'}`;
+}
+$('#pf').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; const {k, v} = b.dataset;
+  if (b.dataset.multi) { const s = new Set(S.pf[k] || []); s.has(v) ? s.delete(v) : s.add(v); S.pf[k] = [...s]; } else S.pf[k] = v; save(); renderPF(); });
+function renderRenew() {
+  const rows = [['Certified commercial applicator', [12, 2], [1, 31], [4, 1]], ['Licensed commercial applicator', [12, 30], [2, 28], [4, 30]], ['Private certified applicator', [11, 1], [12, 31], [3, 1]], ['Pesticide dealer', [12, 30], [2, 28], [4, 30]]];
+  const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const nm = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; const show = ([m, d]) => nm[m - 1] + ' ' + d;
+  $('#renew').innerHTML = rows.map(([n, o, x, g]) => {
+    let st = '';
+    for (const y of [today.getFullYear() - 1, today.getFullYear()]) {
+      const open = new Date(y, o[0] - 1, o[1]); const exY = x[0] < o[0] ? y + 1 : y; const exp = new Date(exY, x[0] - 1, x[1]); const gr = new Date(exY, g[0] - 1, g[1]);
+      if (today >= open && today <= exp) st = '<span class="status open">Open now</span>'; else if (today > exp && today <= gr) st = '<span class="status grace">Grace period</span>';
+    }
+    if (!st) { let open = new Date(today.getFullYear(), o[0] - 1, o[1]); if (open < today) open = new Date(today.getFullYear() + 1, o[0] - 1, o[1]); const dd = Math.round((open - today) / 864e5); st = `<span class="status soon">Opens in ${dd} days</span>`; }
+    return `<tr><td>${n}</td><td style="white-space:nowrap">${show(o)}</td><td style="white-space:nowrap">${show(x)}</td><td style="white-space:nowrap">${show(g)}</td><td>${st}</td></tr>`;
+  }).join('');
+}
+
+/* ---------- EXAM DAY ---------- */
+const CL1 = ['A desktop or laptop (no phone, tablet or Chromebook), and no virtual machine or remote desktop', 'Windows 10+ or macOS 12+, with updated Chrome or Edge', 'The latest Respondus LockDown Browser installed and tested', 'Working webcam and microphone', 'Internet of at least 1 Mbps up and 2 Mbps down, not a phone hotspot', 'A quiet room with a clear desk', 'Computer restarted and every other app closed'];
+const CL2 = ['Government-issued photo ID within reach', 'Phone, smartwatch, smart glasses and other electronics out of reach', 'License exam: closed book, nothing on the desk', 'Category exam: only the Cornell manual for that category, ready to show to the webcam', 'Confirmation email and exam link from the registration step'];
+function renderChecks() {
+  const li = (arr, p) => arr.map((t, i) => `<li><label><input type="checkbox" data-c="${p}${i}" ${S.check[p + i] ? 'checked' : ''}><span>${esc(t)}</span></label></li>`).join('');
+  $('#cl1').innerHTML = li(CL1, 'a'); $('#cl2').innerHTML = li(CL2, 'b');
+}
+document.addEventListener('change', e => { const c = e.target.closest('input[data-c]'); if (!c) return; S.check[c.dataset.c] = c.checked; save(); });
+$('#clReset').onclick = () => { S.check = {}; save(); renderChecks(); };
+
+/* ---------- ROUTING ---------- */
+const VIEWS = ['practice', 'mock', 'study', 'cards', 'math', 'roadmap', 'examday'];
+let view = 'practice';
+function route() {
+  const h = (location.hash || '').slice(1); view = VIEWS.includes(h) ? h : 'practice';
+  VIEWS.forEach(v => { $('#v-' + v).hidden = v !== view; });
+  document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + view ? 'page' : 'false'));
+  if (view === 'mock') renderMock(); else clearInterval(tick);
+  if (view === 'roadmap') renderRenew();
+}
+window.addEventListener('hashchange', () => { route(); window.scrollTo({top: 0}); });
+
+function start(data) {
+  load();
+  if (data && data.mock && !S.mock) S.mock = data.mock;
+  if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({mock: S.mock}));
+  renderChips(); nextQ(); bars(); stats(); renderStudy(); renderCard(); newProb(); drScore(); renderCalcs(); renderPF(); renderChecks(); route();
+}
+window.claude && window.claude.hot && window.claude.hot.ready ? window.claude.hot.ready(start) : start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+}
+</script>
+</body>
+</html>
